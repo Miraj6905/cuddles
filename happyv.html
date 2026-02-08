@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>For Misha ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #ffe6ee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        .box {
+            background: white;
+            padding: 50px 60px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            text-align: center;
+            position: relative;
+            width: 420px;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #d6336c;
+            margin-bottom: 25px;
+            font-size: 1.9rem;
+        }
+
+        .btn {
+            padding: 12px 26px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        #yesBtn {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        #noBtn {
+            background: #adb5bd;
+            color: white;
+            position: absolute;
+        }
+
+        /* Popup message */
+        .message {
+            position: absolute;
+            inset: 0;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transform: scale(0.7);
+            transition: all 0.5s ease;
+            pointer-events: none;
+            padding: 20px;
+        }
+
+        .message.show {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .message h2 {
+            color: #ff4d6d;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+
+        .heart {
+            font-size: 36px;
+            animation: pop 1s infinite alternate;
+        }
+
+        @keyframes pop {
+            from { transform: scale(1); }
+            to { transform: scale(1.25); }
+        }
+
+        /* Mobile fine-tuning */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.4rem;
+            }
+
+            .btn {
+                font-size: 15px;
+                padding: 10px 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <div id="question">
+        <h1>Misha, will you be my Valentine? 💖</h1>
+
+        <button id="yesBtn" class="btn">YES</button>
+        <button id="noBtn" class="btn">NO</button>
+    </div>
+
+    <div id="message" class="message">
+        <h2>Yayyy 💕</h2>
+        <p>Thank you for being my MISHA SIMRA and I am gonna keep you happy protected from all sorrows of your life🤗. I love you Misha💝See you on Valentine’s!</p>
+        <div class="heart">❤️❤️❤️</div>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const box = document.querySelector(".box");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    function moveNoButton() {
+        const boxRect = box.getBoundingClientRect();
+        const maxX = boxRect.width - noBtn.offsetWidth;
+        const maxY = boxRect.height - noBtn.offsetHeight;
+
+        noBtn.style.left = Math.random() * maxX + "px";
+        noBtn.style.top = Math.random() * maxY + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton);
+
+    yesBtn.addEventListener("click", () => {
+        message.classList.add("show");
+    });
+</script>
+
+</body>
+</html>
